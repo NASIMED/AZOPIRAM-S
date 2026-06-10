@@ -1,0 +1,470 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Азопирам S-MAKS — Инструкция по применению</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background: #f4f6fb;
+  }
+  header {
+    background: linear-gradient(135deg, #1a4731 0%, #2d7a50 100%);
+    color: #fff;
+    padding: 28px 20px 20px;
+    text-align: center;
+    position: relative;
+  }
+  header .company { font-size: 1.05rem; font-weight: 700; opacity: 0.92; letter-spacing: 0.5px; margin-bottom: 10px; }
+  header h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 6px; }
+  header p.subtitle { font-size: 0.95rem; opacity: 0.85; }
+  header .badge {
+    display: inline-block; margin-top: 10px;
+    background: rgba(255,255,255,0.18); border-radius: 20px;
+    padding: 3px 14px; font-size: 0.8rem;
+  }
+
+  /* Language switcher */
+  .lang-switcher {
+    display: flex; flex-direction: row;
+    justify-content: center; align-items: center;
+    gap: 10px; margin-top: 16px;
+  }
+  .lang-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 18px; border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12);
+    color: #fff; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    outline: none; -webkit-user-select: none; user-select: none;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.7); }
+  .lang-btn.active { background: #fff; color: #1a4731; border-color: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+
+  .action-btns {
+    display: flex; justify-content: center;
+    gap: 10px; margin-top: 10px;
+  }
+  .save-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12);
+    color: #fff; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .save-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.7); }
+  .save-btn svg { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2d7a50; color: #fff;
+    padding: 10px 22px; border-radius: 30px;
+    font-size: 0.88rem; font-weight: 600;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s; z-index: 999; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 18px 14px 40px; }
+  section {
+    background: #fff; border-radius: 12px;
+    margin-bottom: 18px; padding: 20px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  h2 {
+    font-size: 1.1rem; font-weight: 700; color: #1a4731;
+    border-left: 4px solid #2d7a50; padding-left: 10px; margin-bottom: 14px;
+  }
+  h3 { font-size: 0.95rem; font-weight: 700; color: #2d7a50; margin: 14px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+
+  .info-box {
+    background: #e8f5ee; border-left: 4px solid #2d7a50;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.9rem;
+  }
+  .warn {
+    background: #fff8e1; border-left: 4px solid #f59e0b;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .warn strong { color: #b45309; }
+  .danger {
+    background: #fff0f0; border-left: 4px solid #e53e3e;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .success-box {
+    background: #f0fff4; border-left: 4px solid #38a169;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .contact-box {
+    background: linear-gradient(135deg, #1a4731 0%, #2d7a50 100%);
+    color: #fff; border-radius: 12px; padding: 18px;
+    text-align: center; margin-top: 10px;
+  }
+  .contact-box a { color: #a8f0c6; text-decoration: none; font-weight: 700; font-size: 1rem; }
+  .contact-box p { margin-bottom: 6px; opacity: 0.9; }
+
+  /* Language visibility */
+  [data-ru] { display: block; }
+  [data-uz] { display: none; }
+  body.uz [data-ru] { display: none; }
+  body.uz [data-uz] { display: block; }
+  span[data-ru] { display: inline; }
+  span[data-uz] { display: none; }
+  body.uz span[data-ru] { display: none; }
+  body.uz span[data-uz] { display: inline; }
+
+  @media print {
+    header .lang-switcher, .action-btns { display: none !important; }
+    body { background: #fff; }
+    section { box-shadow: none; border: 1px solid #ddd; }
+  }
+  footer { text-align: center; padding: 20px; font-size: 0.78rem; color: #888; }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.35rem; }
+    section { padding: 16px 12px; }
+    .action-btns { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="company">«NASIMED» MCHJ</div>
+  <h1>Азопирам S-MAKS / Azopiram S-MAKS</h1>
+  <p class="subtitle">
+    <span data-ru>Набор реагентов для контроля качества предстерилизационной очистки</span>
+    <span data-uz>Sterilizatsiyadan oldin tozalash sifatini nazorat qilish uchun reaktivlar to'plami</span>
+  </p>
+  <div class="badge">ГОСТ Р 51088-2013</div>
+  <div class="badge">СанПиН №0342-17 · 500–1000 проб</div>
+
+  <div class="lang-switcher">
+    <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')" spellcheck="false">RU</button>
+    <button class="lang-btn" id="btn-uz" onclick="setLang('uz')" spellcheck="false">UZ</button>
+  </div>
+  <div class="action-btns">
+    <button class="save-btn" onclick="savePDF()" spellcheck="false">
+      <svg viewBox="0 0 24 24"><path d="M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Сохранить
+    </button>
+    <button class="save-btn" onclick="shareLink()" spellcheck="false">
+      <svg viewBox="0 0 24 24"><path d="M18 16c-.8 0-1.5.3-2 .8l-7.1-4.1c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.1c-.1.2-.1.4-.1.7 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9S19.6 16 18 16z"/></svg>
+      Поделиться
+    </button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Section 1: Description -->
+  <section>
+    <h2>
+      <span data-ru>1. Описание и комплектность</span>
+      <span data-uz>1. Tavsif va to'plam tarkibi</span>
+    </h2>
+
+    <div data-ru>
+      <p><strong>«Азопирам S-MAKS»</strong> — комплект реагентов для контроля качества предстерилизационной очистки изделий медицинского назначения. Рассчитан на <strong>500–1000 проб</strong> в зависимости от вида медицинского инструмента.</p>
+      <p>Соответствует: <strong>Приложение 2, СанПиН №0342-17</strong></p>
+      <h3>В комплект входит:</h3>
+      <ul>
+        <li><strong>№1 — Амидопирин, стабилизатор</strong> (раствор в этиловом спирте) — <strong>90 мл</strong></li>
+        <li><strong>№2 — Анилин солянокислый</strong> (раствор в этиловом спирте) — <strong>10 мл</strong></li>
+      </ul>
+      <div class="warn">
+        <strong>Дополнительно необходимо:</strong> 3% перекись водорода — <u>в комплект не входит</u>, приобретается отдельно.
+      </div>
+    </div>
+
+    <div data-uz>
+      <p><strong>«Azopiram S-MAKS»</strong> — tibbiyot asbob-uskunalarini sterilizatsiyadan oldin tozalash sifatini nazorat qilish uchun reaktivlar to'plami. Tibbiyot asbobining turiga qarab <strong>500–1000 test</strong> uchun mo'ljallangan.</p>
+      <p>Muvofiq: <strong>Ilova 2, SanQ va M №0342-17</strong></p>
+      <h3>To'plam tarkibi:</h3>
+      <ul>
+        <li><strong>№1 — Amidopirin, stabilizator</strong> (etil spirt eritmasida) — <strong>90 ml</strong></li>
+        <li><strong>№2 — Anilin solyanokisliy</strong> (etil spirtli eritmasida) — <strong>10 ml</strong></li>
+      </ul>
+      <div class="warn">
+        <strong>Qo'shimcha kerak bo'ladi:</strong> 3% perekis vodorodi — <u>to'plamga kirmaydi</u>, alohida sotib olinadi.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Preparation -->
+  <section>
+    <h2>
+      <span data-ru>2. Способы приготовления</span>
+      <span data-uz>2. Tayyorlash usullari</span>
+    </h2>
+
+    <div data-ru>
+      <h3>Шаг 1 — Приготовление раствора азопирама</h3>
+      <p>Обе жидкости (<strong>№1 и №2</strong>) полностью перемешать до однородного состояния.</p>
+      <div class="info-box">
+        <strong>Хранение готового раствора азопирама:</strong><br>
+        · В тёмном месте при <strong>2–8°С</strong> — не менее <strong>2 месяцев</strong><br>
+        · При комнатной температуре — не более <strong>1 месяца</strong><br>
+        · Хранить в плотно закрытом флаконе
+      </div>
+
+      <h3>Шаг 2 — Приготовление рабочего реактива</h3>
+      <p>Непосредственно <strong>перед работой</strong> смешать равные объёмные количества:</p>
+      <ul>
+        <li>Раствор азопирама (приготовленный на шаге 1)</li>
+        <li>3% перекись водорода</li>
+      </ul>
+      <div class="warn">
+        <strong>⚠ Срок использования рабочего реактива — всего 2 часа после приготовления!</strong><br>
+        К концу первого часа может появиться спонтанное фиолетовое окрашивание — это нормально.
+      </div>
+    </div>
+
+    <div data-uz>
+      <h3>1-qadam — Azopiram eritmasini tayyorlash</h3>
+      <p>Har ikki eritmani (<strong>№1 va №2</strong>) to'liq bir xil bo'lgunga qadar aralashtiriladi.</p>
+      <div class="info-box">
+        <strong>Tayyor azopiram eritmasini saqlash:</strong><br>
+        · Quyosh nuridan himoyalangan joyda <strong>2–8°C</strong> da — <strong>2 oydan</strong> ko'p emas<br>
+        · Xona haroratida — <strong>1 oydan</strong> ko'p emas<br>
+        · Og'zi mahkam yopilgan shishada saqlash
+      </div>
+
+      <h3>2-qadam — Ishchi reaktivni tayyorlash</h3>
+      <p>Ishlatishdan <strong>oldin darhol</strong> teng miqdorda aralashtiriladi:</p>
+      <ul>
+        <li>Azopiram eritmasi (1-qadamda tayyorlangan)</li>
+        <li>3% perekis vodorodi</li>
+      </ul>
+      <div class="warn">
+        <strong>⚠ Ishchi reaktivning yaroqlilik muddati — tayyorlanganidan keyin atigi 2 soat!</strong><br>
+        Birinchi soat oxirida o'z-o'zidan binafsha rang paydo bo'lishi mumkin — bu normal holat.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Application -->
+  <section>
+    <h2>
+      <span data-ru>3. Применение</span>
+      <span data-uz>3. Qo'llash</span>
+    </h2>
+
+    <div data-ru>
+      <p>Рабочим раствором (<strong>«Азопирам S-MAKS» + 3% перекись водорода</strong> в равных количествах, смешанных перед использованием) обрабатывают исследуемые материалы:</p>
+      <ul>
+        <li>Протирают <strong>тампоном</strong>, смоченным реактивом</li>
+        <li>Заполняют раствором <strong>шприцы, иглы</strong> и другие полые предметы</li>
+        <li>Обрабатывают сложные поверхности и труднодоступные места</li>
+      </ul>
+
+      <h3>Оценка результата</h3>
+      <div class="success-box">
+        <strong>Положительная реакция (загрязнение обнаружено):</strong><br>
+        В присутствии следов крови — <strong>немедленно или не позже 1 минуты</strong> — появляется окрашивание:<br>
+        · Сначала <strong>фиолетово-синее</strong><br>
+        · Быстро переходит в <strong>сиренево-пурпурное</strong> или <strong>буроватое</strong>
+      </div>
+
+      <h3>Что выявляет реактив</h3>
+      <ul>
+        <li>Следы <strong>крови</strong> (гемоглобин)</li>
+        <li><strong>Пероксидазы</strong> растительного происхождения</li>
+        <li>Сильные <strong>окислители</strong></li>
+        <li><strong>Хлорамин, хлорная известь</strong></li>
+        <li>Хромовая смесь для обработки посуды</li>
+        <li>Стиральный порошок <strong>с отбеливателем</strong></li>
+        <li><strong>Ржавчину и кислоты</strong></li>
+      </ul>
+    </div>
+
+    <div data-uz>
+      <p>Ishchi eritma bilan (<strong>«Azopiram S-MAKS» + 3% perekis vodorodi</strong> teng miqdorda, ishlatishdan avval aralashtirilgan) tekshirilayotgan anjomlariga ishlov beriladi:</p>
+      <ul>
+        <li>Reaktiv bilan namlangan <strong>tampon</strong> yordamida artiladi</li>
+        <li><strong>Shprits, igna</strong> va boshqa kovak buyumlarga eritma solinadi</li>
+        <li>Murakkab yuzalar va yetib bo'lmaydigan joylarga ishlov beriladi</li>
+      </ul>
+
+      <h3>Natijani baholash</h3>
+      <div class="success-box">
+        <strong>Ijobiy reaksiya (ifloslik aniqlandi):</strong><br>
+        Qon izlari mavjud bo'lganda — <strong>darhol yoki 1 daqiqadan kam</strong> — rang o'zgaradi:<br>
+        · Avvaliga <strong>siyohrang-binafsha</strong><br>
+        · Keyin <strong>qo'ng'ir</strong> rangga o'tadi
+      </div>
+
+      <h3>Reaktiv nimani aniqlaydi</h3>
+      <ul>
+        <li><strong>Qon</strong> izlari (gemoglobin)</li>
+        <li>O'simlik kelib chiqishli <strong>peroksidazalar</strong></li>
+        <li>Kuchli <strong>oksidlovchilar</strong></li>
+        <li><strong>Xloramin, xlorli ohak</strong></li>
+        <li>Idish tozalash uchun xrom aralashmasi</li>
+        <li><strong>Oqartiruvchi</strong> moddali kir yuvish kukuni</li>
+        <li><strong>Zang va kislotalar</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 4: Important notes -->
+  <section>
+    <h2>
+      <span data-ru>4. Важные особенности</span>
+      <span data-uz>4. Muhim xususiyatlar</span>
+    </h2>
+
+    <div data-ru>
+      <div class="danger">
+        <strong>Окрашивание, наступившее позже чем через 1 минуту — не учитывается!</strong>
+      </div>
+      <ul>
+        <li>Исследуемые материалы должны иметь <strong>комнатную температуру</strong></li>
+        <li><strong>Нельзя</strong> обрабатывать горячие предметы</li>
+        <li><strong>Нельзя</strong> держать раствор на ярком солнечном свету</li>
+        <li><strong>Нельзя</strong> хранить вблизи нагревательных приборов</li>
+        <li>Рабочий раствор использовать в течение <strong>1–2 часов</strong> после приготовления</li>
+      </ul>
+    </div>
+
+    <div data-uz>
+      <div class="danger">
+        <strong>1 daqiqadan so'ng paydo bo'lgan rang o'zgarishi hisobga olinmaydi!</strong>
+      </div>
+      <ul>
+        <li>Tekshirilayotgan anjomlar <strong>xona haroratida</strong> bo'lishi kerak</li>
+        <li>Issiq buyumlarga ishlov berish <strong>mumkin emas</strong></li>
+        <li>Eritmani quyosh nurida saqlash <strong>mumkin emas</strong></li>
+        <li>Qaynovchi vositalarga yaqin saqlash <strong>mumkin emas</strong></li>
+        <li>Ishchi eritmani tayyorlanganidan keyin <strong>1–2 soat</strong> ichida ishlatish</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 5: Storage -->
+  <section>
+    <h2>
+      <span data-ru>5. Хранение</span>
+      <span data-uz>5. Saqlash</span>
+    </h2>
+
+    <div data-ru>
+      <div class="info-box">
+        <strong>Условия хранения комплекта «Азопирам S-MAKS»:</strong><br>
+        · Температура: <strong>18–25°С</strong><br>
+        · Место: <strong>тёмное</strong>, защищённое от солнечных лучей<br>
+        · Упаковка: <strong>оригинальная упаковка производителя</strong><br>
+        · Срок годности: <strong>2 года</strong>
+      </div>
+    </div>
+
+    <div data-uz>
+      <div class="info-box">
+        <strong>«Azopiram S-MAKS» to'plamini saqlash shartlari:</strong><br>
+        · Harorat: <strong>18–25°C</strong><br>
+        · Joy: <strong>quyosh nuridan himoyalangan</strong> qorong'i joy<br>
+        · Qadoqlash: <strong>ishlab chiqaruvchining original qadoqida</strong><br>
+        · Yaroqlilik muddati: <strong>2 yil</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Contact -->
+  <section>
+    <h2>
+      <span data-ru>6. Контакты</span>
+      <span data-uz>6. Aloqa</span>
+    </h2>
+    <div class="contact-box">
+      <p><strong>«NASIMED» MCHJ</strong></p>
+      <p>
+        <a href="tel:+998947272830">+998 94-727-28-30</a><br>
+        <a href="tel:+998901684043">+998 90-168-40-43</a>
+      </p>
+      <p style="margin-top:8px;font-size:0.85rem;opacity:0.8;">
+        <span data-ru>Телефон / Telegram</span>
+        <span data-uz>Telefon / Telegram</span>
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  «NASIMED» MCHJ · СанПиН №0342-17<br>
+  Azopiram S-MAKS · Азопирам S-MAKS
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function setLang(lang) {
+  document.body.className = lang === 'uz' ? 'uz' : '';
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-uz').classList.toggle('active', lang === 'uz');
+  localStorage.setItem('lang_azo', lang);
+}
+
+function savePDF() {
+  var switcher = document.querySelector('.lang-switcher');
+  var actions  = document.querySelector('.action-btns');
+  switcher.style.display = 'none';
+  actions.style.display  = 'none';
+
+  var isUz = document.body.classList.contains('uz');
+  var fname = isUz ? 'Azopiram-S-MAKS-instruksiya.pdf' : 'Азопирам-S-MAKS-instruksiya.pdf';
+
+  var opt = {
+    margin: [8, 8, 8, 8],
+    filename: fname,
+    image: { type: 'jpeg', quality: 0.97 },
+    html2canvas: { scale: 2, useCORS: true, logging: false },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(document.body).save().then(function(){
+    switcher.style.display = '';
+    actions.style.display  = '';
+  });
+}
+
+function shareLink() {
+  var url   = window.location.href;
+  var title = 'Азопирам S-MAKS — Инструкция';
+  var text  = document.body.classList.contains('uz')
+    ? 'Azopiram S-MAKS bo\'yicha ko\'rsatma'
+    : 'Инструкция по применению Азопирам S-MAKS';
+
+  if (navigator.share) {
+    navigator.share({ title: title, text: text, url: url }).catch(function(){});
+  } else {
+    navigator.clipboard.writeText(url).then(function(){
+      showToast('🔗 Ссылка скопирована!');
+    }).catch(function(){
+      showToast('🔗 ' + url);
+    });
+  }
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+var saved = localStorage.getItem('lang_azo');
+if (saved === 'uz') setLang('uz');
+</script>
+</body>
+</html>
